@@ -82,8 +82,6 @@ const SHOW_SHOWDESKTOP_DELAY = 1000
 const SHOW_SHOWDESKTOP_TIME = 200
 const MIN_PANEL_SIZE = 22
 
-export const GS_PANEL_SIZE = 32
-
 export const Panel = GObject.registerClass(
   {},
   class Panel extends St.Widget {
@@ -821,7 +819,7 @@ export const Panel = GObject.registerClass(
         SETTINGS.get_boolean('stockgs-keep-top-panel') &&
         Main.layoutManager.primaryMonitor == this.monitor
       ) {
-        gsTopPanelHeight = GS_PANEL_SIZE
+        gsTopPanelHeight = this.panelManager.gsTopPanelHeight
         topOffset = position == St.Side.TOP ? gsTopPanelHeight : 0
       }
 
@@ -1569,11 +1567,11 @@ export const Panel = GObject.registerClass(
     _setShowDesktopButtonStyle() {
       let rgb = this._getDefaultLineColor()
 
-      if (this._showDesktopButton.icon.get_parent() == this._showDesktopButton) {
-        this._showDesktopButton.remove_child(this._showDesktopButton.icon)
-      }
-
       if (this._showDesktopButton) {
+        if (this._showDesktopButton.icon.get_parent() == this._showDesktopButton) {
+          this._showDesktopButton.remove_child(this._showDesktopButton.icon)
+        }
+
         if (SETTINGS.get_boolean('show-showdesktop-icon')) {
           this._showDesktopButton.add_child(this._showDesktopButton.icon)
 

@@ -1,3 +1,9 @@
+gnome-shell-extension-zorin-taskbar (74.1) noble; urgency=medium
+
+  * Rebased on upstream commit 2160163a152b28badb5ed838d4ef8712c5298a7e
+
+ -- Artyom Zorin <azorin@zoringroup.com>  Fri, 27 Nov 2026 19:15:09 +0000
+
 gnome-shell-extension-zorin-taskbar (74) noble; urgency=medium
 
   * Re-based on upstream version 74
