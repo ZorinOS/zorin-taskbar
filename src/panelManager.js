@@ -57,6 +57,8 @@ import {
   WorkspacesView,
 } from 'resource:///org/gnome/shell/ui/workspacesView.js'
 
+const HOT_CORNER_BARRIER_SIZE = 32
+
 export const PanelManager = class {
   constructor() {
     this.overview = new Overview.Overview(this)
@@ -296,6 +298,7 @@ export const PanelManager = class {
         'child-added',
         (parent, child) => {
           this.primaryPanel &&
+            !this.primaryPanel.isStandalone &&
             child instanceof St.Bin &&
             this._adjustPanelMenuButton(
               this._getPanelMenuButton(child.get_first_child()),
@@ -785,6 +788,7 @@ export const PanelManager = class {
         global.zorinTaskbar.panels,
         (p) => p.monitor == monitor,
       )
+      if (!panel) return [alloc.min_size, alloc.natural_size]
       let excess = alloc.natural_size + panel.geom.outerSize + 10 - monitor.height // 10 is arbitrary
 
       if (excess > 0) {
@@ -968,6 +972,8 @@ function newUpdateHotCorners() {
     return
   }
 
+  let maxBarrierSize = HOT_CORNER_BARRIER_SIZE * Utils.getScaleFactor()
+
   // build new hot corners
   for (let i = 0; i < this.monitors.length; i++) {
     let panel = Utils.find(
@@ -1028,11 +1034,9 @@ function newUpdateHotCorners() {
       corner.setBarrierSize = (size) =>
         Object.getPrototypeOf(corner).setBarrierSize.call(
           corner,
-          Math.min(size, panel.geom.gsTopPanelHeight),
+          Math.min(size, maxBarrierSize),
         )
-      corner.setBarrierSize(
-        panel ? panel.geom.innerSize : panel.geom.gsTopPanelHeight,
-      )
+      corner.setBarrierSize(panel ? panel.geom.innerSize : maxBarrierSize)
       this.hotCorners.push(corner)
     } else {
       this.hotCorners.push(null)

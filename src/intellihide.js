@@ -275,6 +275,11 @@ export const Intellihide = class {
         'notify::visible',
         () => Utils.setDisplayUnredirect(!this._panelBox.visible),
       ],
+      [
+        global.display,
+        'in-fullscreen-changed',
+        () => this._queueUpdatePanelPosition(),
+      ],
     )
   }
 
@@ -495,6 +500,10 @@ export const Intellihide = class {
       this._checkIfGrab()
     ) {
       return true
+    }
+
+    if (this._monitor.inFullscreen) {
+      return false
     }
 
     if (!this._hidesFromWindows()) {

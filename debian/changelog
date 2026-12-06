@@ -1,3 +1,15 @@
+gnome-shell-extension-zorin-taskbar (74.2.1) noble; urgency=medium
+
+  * Improved recent intellihide bug fix
+
+ -- Artyom Zorin <azorin@zoringroup.com>  Sun, 06 Dec 2026 20:42:06 +0000
+
+gnome-shell-extension-zorin-taskbar (74.2) noble; urgency=medium
+
+  * Implemented various bug fixes including hot corner regression fix
+
+ -- Artyom Zorin <azorin@zoringroup.com>  Fri, 04 Dec 2026 22:50:01 +0000
+
 gnome-shell-extension-zorin-taskbar (74.1) noble; urgency=medium
 
   * Rebased on upstream commit 2160163a152b28badb5ed838d4ef8712c5298a7e
