@@ -502,7 +502,10 @@ export const Intellihide = class {
       return true
     }
 
-    if (this._monitor.inFullscreen) {
+    if (
+      this._monitor.index < global.display.get_n_monitors() &&
+      this._monitor.inFullscreen
+    ) {
       return false
     }
 
